@@ -43,7 +43,7 @@ export const COUPLE_NAMES = `${WEDDING.groom.name} & ${WEDDING.bride.name}`;
 
 // Google Apps Script Web App URL (see code.ts / google-apps-script/SETUP.md).
 // Either paste it here, or set VITE_GOOGLE_APPS_SCRIPT_URL in a .env file.
-const SCRIPT_URL_FALLBACK = '';
+const SCRIPT_URL_FALLBACK = 'https://script.google.com/macros/s/AKfycbwiqgtI2ng1ZbIjorU2yjcN23hSQ3QeRPtU5JxIVY8IROxQBCGQysOQztiNdSq0acrdEw/exec';
 export const GOOGLE_SCRIPT_URL: string =
   (import.meta.env?.VITE_GOOGLE_APPS_SCRIPT_URL as string | undefined) || SCRIPT_URL_FALLBACK;
 
