@@ -125,16 +125,3 @@ export async function submitToSheet(sheet: 'RSVP' | 'Wishes', data: Record<strin
     body: new URLSearchParams({ sheet, ...data }).toString(),
   });
 }
-
-export interface SheetWish {
-  name: string;
-  message: string;
-  timestamp: string;
-}
-
-export async function fetchWishes(): Promise<SheetWish[]> {
-  if (!GOOGLE_SCRIPT_URL) return [];
-  const res = await fetch(`${GOOGLE_SCRIPT_URL}?action=wishes`);
-  const json = await res.json();
-  return Array.isArray(json?.wishes) ? json.wishes : [];
-}
