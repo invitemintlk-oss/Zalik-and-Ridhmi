@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Send, Loader2, Sparkles } from 'lucide-react';
+import { toast } from 'sonner';
+import { fetchWishes, submitToSheet } from '../config';
 
 interface Wish {
   id: string;
@@ -24,23 +26,38 @@ export const WishesSection: React.FC = () => {
   const [formData, setFormData] = useState({ name: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  // Load previously shared wishes from the "Wishes" Google Sheet
+  useEffect(() => {
+    let cancelled = false;
+    fetchWishes()
+      .then((rows) => {
+        if (cancelled) return;
+        const loaded: Wish[] = rows
+          .filter((r) => r.name && r.message)
+          .map((r, i) => ({
+            id: `sheet-${i}-${r.timestamp}`,
+            name: r.name,
+            message: r.message,
+            createdAt: r.timestamp ? new Date(r.timestamp) : new Date(),
+          }));
+        setWishes((prev) => [...prev, ...loaded]);
+      })
+      .catch((err) => console.warn('Could not load wishes:', err));
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.message) return;
     setIsSubmitting(true);
 
     try {
-      // Send data to Google Sheets
-      const scriptUrl = 'https://script.google.com/macros/s/AKfycbyay20jbF63BRUj8JGGbUbYkYS3Us-DpLZc2Hs34si_qKJgxs_81xpNBniXsBNFsYOt7g/exec';
-      const payload = new FormData();
-      payload.append('sheet', 'Wishes');
-      payload.append('name', formData.name);
-      payload.append('message', formData.message);
-
-      await fetch(scriptUrl, {
-        method: 'POST',
-        mode: 'no-cors',
-        body: payload,
+      // Send data to the "Wishes" Google Sheet
+      await submitToSheet('Wishes', {
+        name: formData.name.trim(),
+        message: formData.message.trim(),
       });
 
       const newWish: Wish = {
@@ -53,8 +70,10 @@ export const WishesSection: React.FC = () => {
       // Prepend the new wish to the list
       setWishes(prev => [newWish, ...prev]);
       setFormData({ name: '', message: '' });
+      toast.success('Thank you for your beautiful wishes!');
     } catch (error) {
       console.error('Error submitting wish: ', error);
+      toast.error('Sorry, we could not send your wish. Please try again.');
     } finally {
       setIsSubmitting(false);
     }

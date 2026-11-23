@@ -2,15 +2,16 @@
 @import "tailwindcss";
 
 @theme {
-  /* Royal Maroon & Emerald Color Palette */
-  --color-brand-beige: #097969; /* Rich Emerald */
-  --color-brand-beige-deep: #722F37; /* Deep Maroon / Wine */
-  --color-brand-champagne: #FDFBF7; /* Ivory */
-  --color-brand-ivory: #FAF9F6; /* Cream */
-  --color-brand-gold: #D4AF37; /* Metallic Gold */
-  --color-brand-gold-light: #F3E5AB;
-  --color-brand-mocha: #3B1C22; /* Very dark maroon for text */
-  --color-brand-sand: #EAE3D2; /* Light Sand */
+  /* Ivory & Gold Color Palette
+     (token names kept for compatibility: "beige" = soft gold, "beige-deep" = antique gold) */
+  --color-brand-beige: #C9A961; /* Soft Gold */
+  --color-brand-beige-deep: #8A6A2F; /* Antique Gold (text-safe on ivory) */
+  --color-brand-champagne: #F7F0E1; /* Champagne Ivory */
+  --color-brand-ivory: #FBF8F1; /* Ivory */
+  --color-brand-gold: #CFA94A; /* Metallic Gold */
+  --color-brand-gold-light: #EFE2BD;
+  --color-brand-mocha: #3E3224; /* Warm dark brown for text */
+  --color-brand-sand: #EDE3CF; /* Light Sand */
 
   --font-serif: "Cormorant Garamond", serif;
   --font-display: "Great Vibes", cursive;
@@ -59,16 +60,35 @@ html, body {
   background: var(--color-brand-beige-deep);
 }
 
-/* Theme overrides for vibrant text */
+/* Theme overrides for warm ivory & gold text */
 .text-stone-800 {
   color: var(--color-brand-mocha) !important;
 }
 .text-stone-700 {
   color: var(--color-brand-mocha) !important;
 }
+.text-stone-600 {
+  color: #5C4A33 !important; /* Warm brown */
+}
 .text-stone-500 {
-  color: #722F37 !important; /* Maroon */
+  color: #7A6142 !important; /* Muted bronze */
 }
 .text-stone-400 {
-  color: #097969 !important; /* Emerald */
+  color: #8C7550 !important; /* Soft bronze */
+}
+
+/* Dark buttons become rich bronze-brown to suit the gold palette */
+.bg-stone-800 {
+  background-color: #4A3B26 !important;
+}
+.hover\:bg-stone-900:hover {
+  background-color: #2F2517 !important;
+}
+
+/* Gold foil text effect */
+.text-gold-foil {
+  background: linear-gradient(120deg, #9C7A35 0%, #D9BC6E 35%, #F3E3B0 50%, #C9A24D 65%, #8A6A2F 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
