@@ -28,6 +28,7 @@ export const WEDDING = {
   venue: {
     name: 'Skyloft',
     city: 'Kandy',
+    area: 'Hanthana, Kandy',
     mapsLink: 'https://maps.app.goo.gl/L4jVPWGEgb8j78QG9?g_st=ac',
     embedQuery: 'Skyloft Kandy',
   },

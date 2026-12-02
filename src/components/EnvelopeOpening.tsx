@@ -436,9 +436,9 @@ export function EnvelopeOpening({ onComplete, onMusicStart }: { onComplete: () =
 
               <div className="text-details">
                 Request the honour of your presence<br />
-                <span className="text-date">{WEDDING.dateLong} · {WEDDING.startTime}</span>
+                <span className="text-date">{WEDDING.dateLong}<br />{WEDDING.startTime}</span>
                 <span className="text-church">{WEDDING.venue.name}</span><br />
-                {WEDDING.venue.city}
+                {WEDDING.venue.area}
               </div>
             </div>
           </div>

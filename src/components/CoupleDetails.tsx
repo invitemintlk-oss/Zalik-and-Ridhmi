@@ -58,22 +58,42 @@ export const CoupleDetails: React.FC = () => {
           <div className="absolute -inset-2 bg-gradient-to-b from-brand-beige-deep/30 to-transparent rounded-[12rem_12rem_1rem_1rem] blur-xl opacity-60 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
 
           <div className="relative w-[300px] h-[400px] sm:w-[360px] sm:h-[500px] lg:w-[420px] lg:h-[580px] rounded-[12rem_12rem_16px_16px] overflow-hidden border-[6px] border-white/90 shadow-[0_20px_50px_rgba(176,137,104,0.2)] bg-brand-champagne mx-auto z-10 transition-transform duration-700 group-hover:-translate-y-2">
-            <img
-              src="/y.jpg"
+            {/* Slow cinematic zoom (Ken Burns) on the faceless couple photo */}
+            <motion.img
+              src="/couple-back.jpg"
               onError={(e) => {
-                e.currentTarget.src = "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&q=80&w=800&h=1000";
+                e.currentTarget.src = "/y.jpg";
                 e.currentTarget.onerror = null;
               }}
               alt={`${WEDDING.groom.name} and ${WEDDING.bride.name}`}
-              style={{ objectPosition: 'center 22%' }}
-              className="w-full h-full object-cover mix-blend-multiply transition-transform duration-[1.5s] ease-out group-hover:scale-105"
+              style={{ objectPosition: 'center 40%' }}
+              className="w-full h-full object-cover"
+              animate={{ scale: [1.04, 1.14, 1.04], x: [0, -8, 0], y: [0, -6, 0] }}
+              transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
             />
+            {/* Warm golden-hour light sweep */}
+            <motion.div
+              className="absolute inset-0 pointer-events-none bg-gradient-to-tr from-transparent via-amber-100/25 to-transparent mix-blend-soft-light"
+              animate={{ x: ['-100%', '100%'] }}
+              transition={{ duration: 7, repeat: Infinity, repeatDelay: 3, ease: 'easeInOut' }}
+            />
+            {/* Drifting petals & golden sparkles over the couple */}
+            {Array.from({ length: 10 }).map((_, i) => (
+              <motion.span
+                key={i}
+                className={`absolute pointer-events-none rounded-full ${i % 2 ? 'bg-rose-200/80 w-2 h-3' : 'bg-amber-200/90 w-1.5 h-1.5 shadow-[0_0_8px_rgba(253,230,138,0.9)]'}`}
+                style={{ left: `${(i * 37) % 95}%`, top: '-5%' }}
+                animate={{ y: ['0%', '1200%'], x: [0, i % 2 ? 20 : -20, 0], rotate: [0, 180, 360], opacity: [0, 1, 1, 0] }}
+                transition={{ duration: 9 + (i % 4) * 2, repeat: Infinity, delay: i * 1.1, ease: 'linear' }}
+              />
+            ))}
             {/* Elegant inner shadow & overlay */}
             <div className="absolute inset-0 shadow-[inset_0_0_40px_rgba(0,0,0,0.1)] pointer-events-none" />
             <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-brand-beige-deep/30 to-transparent pointer-events-none mix-blend-overlay" />
           </div>
 
           {/* Floating Sparkles decoration */}
+          <Heart className="absolute -top-3 left-1/2 -translate-x-1/2 w-7 h-7 text-brand-gold fill-brand-gold/30 animate-pulse drop-shadow-sm z-20" />
           <Sparkles className="absolute top-8 left-0 w-8 h-8 text-brand-gold animate-pulse drop-shadow-sm z-20" />
           <Sparkles className="absolute bottom-10 -right-4 w-6 h-6 text-brand-beige animate-pulse delay-300 drop-shadow-sm z-20" />
         </motion.div>

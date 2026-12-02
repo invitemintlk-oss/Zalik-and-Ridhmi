@@ -31,7 +31,7 @@ export const CeremonyDetails: React.FC = () => {
             </h2>
 
             <p className="text-stone-500/90 font-serif text-lg sm:text-xl leading-relaxed mb-16 max-w-lg">
-              We are honored to invite you to witness our union as we sign the register and exchange rings at {WEDDING.venue.name}, {WEDDING.venue.city}, surrounded by the warmth of our loved ones.
+              We are honored to invite you to witness our union as we sign the register and exchange rings at {WEDDING.venue.name} {WEDDING.venue.city} surrounded by the warmth of our loved ones.
             </p>
 
             {/* Premium Timeline */}
@@ -66,7 +66,7 @@ export const CeremonyDetails: React.FC = () => {
                 </div>
                 <div>
                   <h4 className="font-serif text-2xl sm:text-3xl text-stone-800 mb-2 group-hover:text-brand-beige-deep transition-colors duration-500">{WEDDING.venue.name}</h4>
-                  <p className="text-stone-500/80 text-[10px] sm:text-[11px] uppercase tracking-[0.3em] font-bold">{WEDDING.venue.city}</p>
+                  <p className="text-stone-500/80 text-[10px] sm:text-[11px] uppercase tracking-[0.3em] font-bold">{WEDDING.venue.area}</p>
                 </div>
               </div>
             </div>

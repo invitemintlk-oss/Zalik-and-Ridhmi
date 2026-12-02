@@ -46,7 +46,7 @@ export const Location: React.FC = () => {
                 </div>
                 <div>
                   <p className="text-2xl font-serif text-stone-800 mb-1">{WEDDING.venue.name}</p>
-                  <p className="text-[11px] uppercase tracking-[0.2em] font-medium text-stone-400 leading-relaxed mb-6">{WEDDING.venue.city}</p>
+                  <p className="text-[11px] uppercase tracking-[0.2em] font-medium text-stone-400 leading-relaxed mb-6">{WEDDING.venue.area}</p>
                   
                   <p className="text-stone-500/90 italic font-serif text-lg leading-relaxed max-w-sm mb-10 pl-4 border-l-[1.5px] border-brand-beige/40">
                     "A serene and elegant setting where we will begin our new chapter together."
