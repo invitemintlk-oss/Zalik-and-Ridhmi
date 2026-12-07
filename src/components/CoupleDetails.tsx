@@ -60,7 +60,7 @@ export const CoupleDetails: React.FC = () => {
           <div className="relative w-[300px] h-[400px] sm:w-[360px] sm:h-[500px] lg:w-[420px] lg:h-[580px] rounded-[12rem_12rem_16px_16px] overflow-hidden border-[6px] border-white/90 shadow-[0_20px_50px_rgba(176,137,104,0.2)] bg-brand-champagne mx-auto z-10 transition-transform duration-700 group-hover:-translate-y-2">
             {/* Slow cinematic zoom (Ken Burns) on the faceless couple photo */}
             <motion.img
-              src="/protagonists-couple.jpg"
+              src="/protagonists-white-couple.jpg"
               onError={(e) => {
                 e.currentTarget.src = "/couple-back.jpg";
                 e.currentTarget.onerror = null;
